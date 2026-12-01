@@ -1,0 +1,53 @@
+{
+  "$schema": "https://github.com/Azure/data-api-builder/releases/latest/download/dab.draft.schema.json",
+  "data-source": {
+    "database-type": "mssql",
+    "connection-string": "<BRONZE_FABRIC_SQL_CONNECTION_STRING>",
+    "options": {
+      "set-session-context": true
+    }
+  },
+  "data-source-files": [
+    "dab-config.gold.template.json"
+  ],
+  "runtime": {
+    "rest": {
+      "enabled": true,
+      "path": "/api"
+    },
+    "graphql": {
+      "enabled": true,
+      "path": "/graphql",
+      "allow-introspection": true
+    },
+    "host": {
+      "cors": {
+        "origins": [
+          "http://localhost:3000"
+        ],
+        "allow-credentials": true
+      },
+      "authentication": {
+        "provider": "EntraID",
+        "jwt": {
+          "audience": "api://<YOUR_API_CLIENT_ID>",
+          "issuer": "https://login.microsoftonline.com/<YOUR_TENANT_ID>/v2.0"
+        }
+      }
+    }
+  },
+  "entities": {
+    "CellSubmission": {
+      "source": "dbo.BronzeCellSubmissions",
+      "permissions": [
+        {
+          "role": "authenticated",
+          "actions": [
+            "create",
+            "read"
+          ]
+        }
+      ]
+    }
+  }
+}

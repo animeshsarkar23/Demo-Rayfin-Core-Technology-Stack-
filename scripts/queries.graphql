@@ -1,0 +1,20 @@
+# Submit New Cell Metrics (Mutation -> Bronze)
+mutation SubmitCell($item: CreateCellSubmissionInput!) {
+  createCellSubmission(item: $item) {
+    SubmissionID
+    PackSerial
+  }
+}
+
+# Check Validation Status (Query -> Gold SQL Endpoint)
+query GetPackStatus {
+  packReadinesses {
+    items {
+      PackSerial
+      CathodeChemistry
+      MassBalanceRatio
+      CarbonFootprintKg
+      PackReadinessStatus
+    }
+  }
+}

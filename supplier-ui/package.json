@@ -1,0 +1,12 @@
+{
+  "name": "rayfin-supplier-ui",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@azure/msal-browser": "^3.11.0",
+    "@azure/msal-react": "^2.0.12",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "typescript": "^5.3.3"
+  }
+}
